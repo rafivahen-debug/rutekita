@@ -5,7 +5,7 @@
    Contoh: 0812-3456-7890  ->  "6281234567890"
    ========================================================= */
 const CONFIG = {
-  waNumber: "6281234567890",
+  waNumber: "6281213146701",
   brand: "RuteKita",
   // Isi dengan ID GA4 milik sendiri (format G-XXXXXXXXXX) untuk mengirim event ke Google Analytics.
   // Dibiarkan kosong = event tetap masuk dataLayer & console, tapi tidak dikirim ke mana pun.
