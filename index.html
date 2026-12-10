@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RuteKita – Itinerary Liburan Sesuai Budget, dari Kotamu</title>
+  <meta name="description" content="RuteKita: kami susun itinerary perjalanan lengkap sesuai budget, tujuan, durasi, dan jumlah orang. Pesan mudah, hasil rapi dalam bentuk PDF.">
+  <meta name="keywords" content="jasa itinerary, bikin itinerary, itinerary liburan, rencana perjalanan, itinerary budget, jasa liburan">
+  <meta name="theme-color" content="#0e7c86">
+  <meta property="og:title" content="RuteKita – Liburan Sesuai Budget, dari Kotamu">
+  <meta property="og:description" content="Atur kota asal, tujuan, budget, durasi, dan tanggal. Kami yang susun itinerary-nya.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="logo"><span class="logo-icon">🧭</span> <span>Rute<strong>Kita</strong></span></a>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#destinasi">Destinasi</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#paket">Paket</a>
+        <a href="#contoh">Contoh</a>
+        <a href="#faq">FAQ</a>
+        <a href="#pesan" class="btn btn-orange btn-sm" data-track="click_pesan" data-track-loc="navbar">Pesan Sekarang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+      <div class="container hero-inner">
+        <div class="hero-text reveal">
+          <span class="badge">✈️ Liburan tanpa ribet</span>
+          <h1>Liburan Impian, <span class="hl">Itinerary Sesuai Budget</span> Kamu</h1>
+          <p>Tentukan kota asal, tujuan, budget, durasi, jumlah orang, dan tanggal. Kami susun itinerary lengkap per hari: jadwal, estimasi biaya, sampai tips lokal. Kamu tinggal berangkat.</p>
+          <div class="hero-cta">
+            <a href="#pesan" class="btn btn-orange" data-track="click_pesan" data-track-loc="hero">Pesan Itinerary</a>
+            <a href="#contoh" class="btn btn-ghost" data-track="click_lihat_contoh" data-track-loc="hero">Lihat Contoh</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>Budget</strong><span>Jadi patokan utama</span></li>
+            <li><strong>1–3 hari</strong><span>Estimasi selesai</span></li>
+            <li><strong>PDF</strong><span>Mudah dibawa</span></li>
+          </ul>
+        </div>
+        <div class="hero-card reveal">
+          <div class="mini-card">
+            <div class="mini-head">📍 Semarang → Yogyakarta · 3 Hari 2 Malam</div>
+            <div class="mini-row"><span>👥 2 orang</span><span>💰 Rp 3.000.000</span></div>
+            <div class="mini-bar"><i style="width:30%"></i><i style="width:25%"></i><i style="width:20%"></i><i style="width:15%"></i><i style="width:10%"></i></div>
+            <ul class="mini-list">
+              <li><b>Hari 1</b> Malioboro · Keraton · Gudeg Yu Djum</li>
+              <li><b>Hari 2</b> Borobudur · Sunrise Punthuk Setumbu</li>
+              <li><b>Hari 3</b> Tamansari · Oleh-oleh Bakpia</li>
+            </ul>
+            <p class="mini-note">Ilustrasi contoh, bukan penawaran.</p>
+          </div>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,90 1440,30 L1440,80 L0,80 Z" fill="#ffffff"/></svg>
+    </section>
+
+    <!-- DESTINASI POPULER -->
+    <section class="section" id="destinasi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Destinasi Populer</span>
+          <h2>Mau ke mana? Klik untuk langsung isi form</h2>
+          <p>Pilih salah satu, tujuan otomatis terisi di form pemesanan.</p>
+        </div>
+        <div class="dest-grid">
+          <button class="dest-card reveal" data-dest="Bali" style="--g1:#0e7c86;--g2:#34c3b0"><span class="dest-emoji">🏝️</span><strong>Bali</strong><small>Pantai, budaya, kuliner</small></button>
+          <button class="dest-card reveal" data-dest="Yogyakarta" style="--g1:#b5651d;--g2:#f0a35e"><span class="dest-emoji">🏯</span><strong>Yogyakarta</strong><small>Budaya, sejarah, kuliner</small></button>
+          <button class="dest-card reveal" data-dest="Labuan Bajo" style="--g1:#1d4e89;--g2:#4aa3df"><span class="dest-emoji">🦎</span><strong>Labuan Bajo</strong><small>Pulau, snorkeling, komodo</small></button>
+          <button class="dest-card reveal" data-dest="Lombok" style="--g1:#2d6a4f;--g2:#74c69d"><span class="dest-emoji">🌊</span><strong>Lombok</strong><small>Gili, Rinjani, pantai</small></button>
+          <button class="dest-card reveal" data-dest="Bandung" style="--g1:#7b2cbf;--g2:#c77dff"><span class="dest-emoji">🌄</span><strong>Bandung</strong><small>Alam, cafe, belanja</small></button>
+          <button class="dest-card reveal" data-dest="Malang & Bromo" style="--g1:#c1121f;--g2:#ff8a5c"><span class="dest-emoji">🌋</span><strong>Malang & Bromo</strong><small>Gunung, sunrise, apel</small></button>
+          <button class="dest-card reveal" data-dest="Raja Ampat" style="--g1:#005f73;--g2:#0a9396"><span class="dest-emoji">🐠</span><strong>Raja Ampat</strong><small>Diving, laut biru</small></button>
+          <button class="dest-card reveal" data-dest="" style="--g1:#555;--g2:#999"><span class="dest-emoji">🗺️</span><strong>Tujuan Lain</strong><small>Ketik sendiri di form</small></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section class="section alt" id="cara-kerja">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Cara Kerja</span>
+          <h2>Pesan itinerary dalam 4 langkah</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><div class="step-num">1</div><h3>Isi Form</h3><p>Masukkan kota asal, tujuan, tanggal, jumlah orang, budget, dan gaya liburan.</p></div>
+          <div class="step reveal"><div class="step-num">2</div><h3>Bayar via QRIS</h3><p>Setelah form terkirim, scan QRIS, bayar sesuai paket, lalu unggah bukti transfer.</p></div>
+          <div class="step reveal"><div class="step-num">3</div><h3>Itinerary Disusun</h3><p>Kami rancang jadwal harian dan rincian biaya sesuai budget kamu.</p></div>
+          <div class="step reveal"><div class="step-num">4</div><h3>Terima PDF</h3><p>Itinerary dikirim dalam bentuk PDF rapi. Revisi sesuai paket.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM PEMESANAN -->
+    <section class="section" id="pesan">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Form Pemesanan</span>
+          <h2>Ceritakan rencana liburanmu</h2>
+          <p>Semakin lengkap datanya, semakin pas itinerary-nya. Kalkulator di samping akan menghitung estimasi budget secara otomatis.</p>
+        </div>
+
+        <div class="order-layout">
+          <form id="orderForm" name="pesan-itinerary" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" class="form-card reveal" novalidate>
+            <input type="hidden" name="form-name" value="pesan-itinerary">
+            <p class="hidden-field" aria-hidden="true"><label>Jangan diisi: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+            <input type="hidden" name="durasi" id="f-durasi-hidden">
+            <input type="hidden" name="budget_per_orang_per_hari" id="f-bpoh-hidden">
+            <input type="hidden" name="utm_source" id="f-utm_source">
+            <input type="hidden" name="utm_medium" id="f-utm_medium">
+            <input type="hidden" name="utm_campaign" id="f-utm_campaign">
+            <input type="hidden" name="utm_content" id="f-utm_content">
+            <input type="hidden" name="utm_term" id="f-utm_term">
+            <input type="hidden" name="halaman_masuk" id="f-landing">
+            <input type="hidden" name="kode_pesanan" id="f-kode">
+
+            <h3 class="form-title">1. Data Kamu</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="nama">Nama lengkap</label>
+                <input type="text" id="nama" name="nama" placeholder="Contoh: Rafi Favian" required>
+              </div>
+              <div class="field">
+                <label for="wa">Nomor WhatsApp</label>
+                <input type="tel" id="wa" name="whatsapp" placeholder="Contoh: 08123456789" inputmode="tel" required>
+              </div>
+            </div>
+
+            <h3 class="form-title">2. Rencana Perjalanan</h3>
+            <div class="grid-2">
+            <div class="field">
+              <label for="asal">Kota asal (berangkat dari)</label>
+              <input type="text" id="asal" name="kota_asal" list="listAsal" placeholder="Contoh: Semarang" required>
+              <datalist id="listAsal">
+                <option value="Semarang"><option value="Jakarta"><option value="Bandung"><option value="Yogyakarta">
+                <option value="Surabaya"><option value="Solo"><option value="Malang"><option value="Purwokerto">
+                <option value="Tegal"><option value="Kudus"><option value="Pekalongan"><option value="Magelang">
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="tujuan">Tujuan wisata</label>
+              <input type="text" id="tujuan" name="tujuan" list="listTujuan" placeholder="Ketik atau pilih destinasi" required>
+              <datalist id="listTujuan">
+                <option value="Bali"><option value="Yogyakarta"><option value="Labuan Bajo"><option value="Lombok">
+                <option value="Bandung"><option value="Malang & Bromo"><option value="Raja Ampat"><option value="Jakarta">
+                <option value="Surabaya"><option value="Medan & Danau Toba"><option value="Bukittinggi"><option value="Makassar & Toraja">
+              </datalist>
+            </div>
+            </div>
+            <p class="muted" style="margin:-6px 0 16px">Kota asal dipakai untuk menghitung biaya dan pilihan transportasi berangkat-pulang.</p>
+            <div class="grid-2">
+              <div class="field">
+                <label for="berangkat">Tanggal berangkat</label>
+                <input type="date" id="berangkat" name="tanggal_berangkat" required>
+              </div>
+              <div class="field">
+                <label for="pulang">Tanggal pulang</label>
+                <input type="date" id="pulang" name="tanggal_pulang" required>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="orang">Jumlah orang</label>
+                <div class="stepper">
+                  <button type="button" id="minus" aria-label="Kurangi">−</button>
+                  <input type="number" id="orang" name="jumlah_orang" min="1" max="50" value="2" required>
+                  <button type="button" id="plus" aria-label="Tambah">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="budgetNum">Budget total (Rp)</label>
+                <input type="number" id="budgetNum" name="budget_total" min="100000" step="50000" value="3000000" required>
+              </div>
+            </div>
+            <div class="field">
+              <input type="range" id="budgetRange" min="500000" max="50000000" step="100000" value="3000000" aria-label="Geser budget total">
+              <div class="range-labels"><span>Rp 500 rb</span><span>Rp 50 jt</span></div>
+            </div>
+
+            <h3 class="form-title">3. Gaya Liburan</h3>
+            <div class="chips" id="chips">
+              <label class="chip"><input type="checkbox" name="gaya" value="Santai"><span>😌 Santai</span></label>
+              <label class="chip"><input type="checkbox" name="gaya" value="Petualangan"><span>🧗 Petualangan</span></label>
+              <label class="chip"><input type="checkbox" name="gaya" value="Kuliner"><span>🍜 Kuliner</span></label>
+              <label class="chip"><input type="checkbox" name="gaya" value="Budaya & Sejarah"><span>🏛️ Budaya</span></label>
+              <label class="chip"><input type="checkbox" name="gaya" value="Alam & Pantai"><span>🏖️ Alam</span></label>
+              <label class="chip"><input type="checkbox" name="gaya" value="Belanja"><span>🛍️ Belanja</span></label>
+              <label class="chip"><input type="checkbox" name="gaya" value="Foto & Hunting Spot"><span>📸 Foto</span></label>
+              <label class="chip"><input type="checkbox" name="gaya" value="Keluarga"><span>👨‍👩‍👧 Keluarga</span></label>
+            </div>
+
+            <div class="field">
+              <label for="akomodasi">Preferensi penginapan</label>
+              <select id="akomodasi" name="akomodasi">
+                <option value="hemat">Hemat (hostel / guest house)</option>
+                <option value="standar" selected>Standar (hotel bintang 2–3)</option>
+                <option value="nyaman">Nyaman (hotel bintang 4+ / villa)</option>
+              </select>
+            </div>
+
+            <h3 class="form-title">4. Transportasi</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="transport">Ke tujuan (berangkat &amp; pulang)</label>
+                <select id="transport" name="transportasi_ke_tujuan">
+                  <option>Pesawat</option>
+                  <option>Kereta</option>
+                  <option>Bus / Travel</option>
+                  <option>Kendaraan pribadi</option>
+                  <option selected>Belum tahu, sarankan saja</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="transportLokal">Selama di sana (antar tempat wisata)</label>
+                <select id="transportLokal" name="transportasi_lokal">
+                  <option value="motor">Sewa motor</option>
+                  <option value="mobil">Sewa mobil (lepas kunci)</option>
+                  <option value="mobil-sopir">Sewa mobil + sopir</option>
+                  <option value="umum">Transportasi umum (bus kota, KRL, dll.)</option>
+                  <option value="online">Ojek / taksi online</option>
+                  <option value="pribadi">Bawa kendaraan sendiri</option>
+                  <option value="sendiri">Atur sendiri (tidak perlu dihitung)</option>
+                  <option value="saran" selected>Belum tahu, sarankan saja</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="paketPilih">Paket yang diminati</label>
+              <select id="paketPilih" name="paket">
+                <option value="Basic">Basic · Rp 5.000 (1–5 hari)</option>
+                <option value="Standar" selected>Standar · Rp 15.000 (1–10 hari)</option>
+                <option value="Premium">Premium · Rp 20.000 (lebih dari 10 hari)</option>
+              </select>
+              <p class="muted" id="paketHint" style="margin:0">Isi tanggal untuk melihat paket yang sesuai durasi.</p>
+            </div>
+
+            <div class="field">
+              <label for="catatan">Catatan khusus (opsional)</label>
+              <textarea id="catatan" name="catatan" rows="3" placeholder="Contoh: ada anak kecil, alergi seafood, tidak suka jalan jauh, ingin rayakan ulang tahun"></textarea>
+            </div>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <button type="submit" class="btn btn-orange btn-block" id="submitBtn">Kirim Pesanan & Bayar</button>
+            <p class="form-note">🔒 Datamu hanya dipakai untuk menyusun itinerary.</p>
+          </form>
+
+          <!-- KALKULATOR -->
+          <aside class="calc-card reveal" aria-live="polite">
+            <h3>🧮 Kalkulator Budget</h3>
+            <div class="calc-top">
+              <div><small>Durasi</small><strong id="c-durasi">–</strong></div>
+              <div><small>Total budget</small><strong id="c-total">–</strong></div>
+            </div>
+            <div class="calc-top">
+              <div><small>Per orang</small><strong id="c-perorang">–</strong></div>
+              <div><small>Per orang / hari</small><strong id="c-perhari">–</strong></div>
+            </div>
+            <div class="level" id="c-level">Isi tanggal untuk melihat level budget</div>
+
+            <h4>Estimasi pembagian budget</h4>
+            <p class="muted" id="c-rute" style="margin:-4px 0 10px"></p>
+            <ul class="breakdown" id="breakdown"></ul>
+            <p class="calc-note">Ini estimasi awal. Angka final disesuaikan saat itinerary disusun.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAKET HARGA -->
+    <section class="section alt" id="paket">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Paket Harga</span>
+          <h2>Pilih paket yang pas</h2>
+          <p>Harga di bawah adalah contoh, bisa disesuaikan.</p>
+        </div>
+        <div class="pricing">
+          <div class="price-card reveal">
+            <h3>Basic</h3>
+            <div class="price" data-price="Rp 5.000">Rp 5.000</div>
+            <ul>
+              <li>Itinerary 1–5 hari</li>
+              <li>Jadwal harian ringkas</li>
+              <li>Estimasi biaya total</li>
+              <li>1x revisi kecil</li>
+            </ul>
+            <a href="#pesan" class="btn btn-ghost-dark btn-block" data-pick="Basic" data-track="click_pilih_paket" data-track-loc="Basic">Pilih Basic</a>
+          </div>
+          <div class="price-card featured reveal">
+            <div class="ribbon">Paling Laris</div>
+            <h3>Standar</h3>
+            <div class="price">Rp 15.000</div>
+            <ul>
+              <li>Itinerary 1–10 hari</li>
+              <li>Jadwal per jam + peta lokasi</li>
+              <li>Rekomendasi tempat makan</li>
+              <li>2x revisi</li>
+            </ul>
+            <a href="#pesan" class="btn btn-orange btn-block" data-pick="Standar" data-track="click_pilih_paket" data-track-loc="Standar">Pilih Standar</a>
+          </div>
+          <div class="price-card reveal">
+            <h3>Premium</h3>
+            <div class="price">Rp 20.000</div>
+            <ul>
+              <li>Itinerary lebih dari 10 hari</li>
+              <li>Semua fitur Standar</li>
+              <li>Foto tempat wisata utama di itinerary</li>
+              <li>Rencana cadangan (hujan/tutup)</li>
+              <li>Tips lokal & checklist bawaan</li>
+              <li>5x revisi</li>
+            </ul>
+            <a href="#pesan" class="btn btn-ghost-dark btn-block" data-pick="Premium" data-track="click_pilih_paket" data-track-loc="Premium">Pilih Premium</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTOH ITINERARY -->
+    <section class="section" id="contoh">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Contoh Hasil</span>
+          <h2>Seperti ini itinerary yang kamu terima</h2>
+          <p>Contoh: Semarang → Yogyakarta naik kereta, sewa motor selama di sana, 3 hari 2 malam, 2 orang, budget Rp 3.000.000.</p>
+          <p class="sample-note">⚠️ Ini ilustrasi format hasil. Nama tempat, jam, dan biaya hanya contoh dan <strong>belum diverifikasi</strong>; data nyata dicek saat itinerary disusun.</p>
+        </div>
+        <div class="sample reveal">
+          <div class="tabs" role="tablist" aria-label="Hari itinerary contoh">
+            <button class="tab active" data-tab="d1" role="tab" aria-selected="true">Hari 1</button>
+            <button class="tab" data-tab="d2" role="tab" aria-selected="false">Hari 2</button>
+            <button class="tab" data-tab="d3" role="tab" aria-selected="false">Hari 3</button>
+          </div>
+          <div class="tab-panel active" id="d1" role="tabpanel">
+            <h4>Kota Tua & Kuliner</h4>
+            <ul class="timeline">
+              <li><time>08.00</time><div><b>Tiba dari Semarang & check-in</b><span>Ambil motor sewaan, titip tas, sarapan dekat penginapan</span></div></li>
+              <li><time>10.00</time><div><b>Keraton Yogyakarta</b><span>Tiket ± Rp 15.000/orang</span></div></li>
+              <li><time>13.00</time><div><b>Makan siang gudeg</b><span>± Rp 30.000/orang</span></div></li>
+              <li><time>16.00</time><div><b>Tamansari</b><span>Foto & jelajah lorong bawah tanah</span></div></li>
+              <li><time>19.00</time><div><b>Malioboro</b><span>Jajan malam & belanja suvenir</span></div></li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="d2" role="tabpanel">
+            <h4>Borobudur & Sunrise</h4>
+            <ul class="timeline">
+              <li><time>04.30</time><div><b>Punthuk Setumbu</b><span>Sunrise view Borobudur</span></div></li>
+              <li><time>08.00</time><div><b>Candi Borobudur</b><span>Pilih tiket sesuai ketentuan terbaru</span></div></li>
+              <li><time>12.00</time><div><b>Makan siang</b><span>Warung lokal sekitar Magelang</span></div></li>
+              <li><time>15.00</time><div><b>Kembali ke kota</b><span>Istirahat & santai di penginapan</span></div></li>
+              <li><time>19.00</time><div><b>Angkringan Tugu</b><span>Kopi joss khas Jogja</span></div></li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="d3" role="tabpanel">
+            <h4>Oleh-oleh & Pulang</h4>
+            <ul class="timeline">
+              <li><time>08.00</time><div><b>Check-out & sarapan</b><span>Bubur / soto di dekat penginapan</span></div></li>
+              <li><time>10.00</time><div><b>Pasar Beringharjo</b><span>Batik & oleh-oleh murah</span></div></li>
+              <li><time>12.00</time><div><b>Bakpia Pathok</b><span>Beli oleh-oleh khas</span></div></li>
+              <li><time>14.00</time><div><b>Kembalikan motor & ke stasiun</b><span>Kereta pulang ke Semarang</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section class="section alt" id="testimoni">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Testimoni</span>
+          <h2>Kata mereka tentang itinerary kami</h2>
+          <p class="muted">(Contoh testimoni, ganti dengan testimoni asli customer.)</p>
+        </div>
+        <div class="testi-grid">
+          <figure class="testi reveal"><div class="stars">★★★★★</div><blockquote>Budget 2 juta tapi bisa keliling 3 hari di Jogja. Jadwalnya rapi banget!</blockquote><figcaption>Nama Customer 1 · Semarang</figcaption></figure>
+          <figure class="testi reveal"><div class="stars">★★★★★</div><blockquote>Nggak perlu pusing cari info sendiri. Tinggal ikuti PDF-nya.</blockquote><figcaption>Nama Customer 2 · Jakarta</figcaption></figure>
+          <figure class="testi reveal"><div class="stars">★★★★★</div><blockquote>Rekomendasi tempat makannya enak dan sesuai kantong.</blockquote><figcaption>Nama Customer 3 · Surabaya</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container narrow">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Pertanyaan yang sering muncul</h2>
+        </div>
+        <div class="faq reveal">
+          <details><summary>Apakah harga itinerary sudah termasuk tiket dan hotel?</summary><p>Belum. Kamu membayar jasa penyusunan itinerary. Biaya tiket, hotel, dan lainnya dibayar langsung oleh kamu sesuai estimasi di itinerary.</p></details>
+          <details><summary>Berapa lama itinerary selesai?</summary><p>Rata-rata 1–3 hari setelah data lengkap dan paket disepakati. Untuk perjalanan panjang bisa sedikit lebih lama.</p></details>
+          <details><summary>Bagaimana kalau budget saya kecil?</summary><p>Tidak masalah. Itinerary disusun menyesuaikan budget, misalnya dengan memilih penginapan hemat, transportasi umum, dan wisata gratis atau murah.</p></details>
+          <details><summary>Bisa revisi?</summary><p>Bisa, jumlah revisi mengikuti paket yang dipilih.</p></details>
+          <details><summary>Bagaimana cara pembayaran?</summary><p>Lewat QRIS, bisa dari m-banking atau e-wallet apa saja. Setelah form terkirim, scan QRIS di halaman yang muncul, bayar sesuai paket, lalu unggah bukti transfer. Itinerary dikerjakan setelah pembayaran dikonfirmasi.</p></details>
+          <details><summary>Itinerary dikirim dalam bentuk apa?</summary><p>File PDF yang bisa disimpan di HP dan dibuka tanpa internet.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container reveal">
+        <h2>Siap berangkat? Serahkan rencananya ke kami.</h2>
+        <a href="#pesan" class="btn btn-orange" data-track="click_pesan" data-track-loc="cta_bawah">Mulai Pesan Itinerary</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo light"><span class="logo-icon">🧭</span> <span>Rute<strong>Kita</strong></span></div>
+        <p>Rute liburanmu, disusun dari kota asal sampai pulang lagi, sesuai budget dan gaya liburanmu.</p>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li>💬 <a data-wa data-track="click_whatsapp" data-track-loc="footer" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li>📸 <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+          <li>✉️ <a href="mailto:email@contoh.com">email@contoh.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#destinasi">Destinasi</a></li>
+          <li><a href="#paket">Paket</a></li>
+          <li><a href="#pesan">Pesan</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="year"></span> RuteKita. Dibuat untuk tugas Bisnis Digital.</div>
+  </footer>
+
+  <!-- TOMBOL WA MELAYANG -->
+  <a data-wa data-track="click_whatsapp" data-track-loc="tombol_melayang" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100-.7-.4-1.500-.7-2.400-1.800-.4-.5-.7-1-.9-1.400-.1-.2 0-.3.100-.5l.4-.4.200-.4c.1-.1 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.6.300-.2.200-.9.900-.9 2.100s.9 2.500 1 2.700c.1.200 1.800 2.800 4.400 3.800 1.600.7 2.300.7 2.700.6.400-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.1-1.200-.1-.1-.2-.2-.5-.3z"/></svg>
+  </a>
+
+  <!-- MODAL PEMBAYARAN (QRIS + UNGGAH BUKTI) -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box pay-box" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+      <div class="modal-icon">✅</div>
+      <h3 id="payTitle">Pesanan tersimpan!</h3>
+      <p>Kode pesanan: <strong id="payOrderId">-</strong><br><small>Simpan kode ini, dipakai untuk mencocokkan pembayaranmu.</small></p>
+
+      <section class="pay-step" aria-labelledby="payH1">
+        <h4 id="payH1">1. Bayar dengan QRIS</h4>
+        <p>Scan dengan m-banking atau e-wallet apa saja. QRIS ini statis, jadi <strong>ketik sendiri nominalnya</strong>:</p>
+        <div class="pay-amount" id="payAmount">Rp 0</div>
+        <small id="payPaket"></small>
+        <img class="qris-img" src="assets/qris.jpg" alt="Kode QRIS untuk pembayaran RuteKita" width="320" height="300">
+        <a class="btn btn-ghost-dark btn-sm" href="assets/qris.jpg" download="qris-rutekita.jpg" data-track="click_unduh_qris" data-track-loc="modal_bayar">Unduh QRIS</a>
+      </section>
+
+      <form class="pay-step" id="proofForm" novalidate aria-labelledby="payH2">
+        <h4 id="payH2">2. Unggah bukti transfer</h4>
+        <input type="file" id="proofFile" name="bukti" accept="image/jpeg,image/png,image/webp,application/pdf" aria-label="File bukti transfer">
+        <small>JPG, PNG, WEBP, atau PDF. Maksimal 5 MB. Dipakai hanya untuk memverifikasi pembayaran.</small>
+        <img id="proofPreview" alt="Pratinjau bukti transfer" hidden>
+        <p class="form-error" id="proofError" role="alert" hidden></p>
+        <p class="proof-ok" id="proofOk" role="status" hidden>✅ Bukti transfer terkirim. Kami akan memeriksanya dan mengabari lewat WhatsApp.</p>
+        <button type="submit" class="btn btn-orange btn-block" id="proofBtn">Kirim Bukti Transfer</button>
+      </form>
+
+      <a id="waContinue" class="btn btn-ghost-dark btn-block" href="#" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-loc="modal_bayar">Lanjut ke WhatsApp</a>
+      <button class="btn btn-ghost-dark btn-block" id="closeModal" type="button">Tutup</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

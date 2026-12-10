@@ -1,0 +1,15 @@
+{
+  // Nama harus sama persis dengan nama project di dashboard Cloudflare
+  "name": "rutekita",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Hanya /api/* yang dijalankan lewat kode; sisanya langsung file statis
+    "run_worker_first": ["/api/*"]
+  },
+  // Penyimpanan bukti transfer (gratis, tanpa kartu).
+  // Namespace KV "bukti-rutekita" sudah dibuat di dashboard.
+  "kv_namespaces": [{ "binding": "BUKTI", "id": "b78a900f281347acb091fe24969e7471" }]
+}
