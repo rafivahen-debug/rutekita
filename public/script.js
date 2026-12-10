@@ -1,73 +1,13 @@
-/* =========================================================
-   JASA BIKIN ITINERARY – script.js
-   ---------------------------------------------------------
-   GANTI NOMOR WHATSAPP DI BAWAH INI (format: 62 + nomor tanpa 0)
-   Contoh: 0812-3456-7890  ->  "6281234567890"
-   ========================================================= */
-const CONFIG = {
-  waNumber: "6281213146701",
-  brand: "RuteKita",
-  // Isi dengan ID GA4 milik sendiri (format G-XXXXXXXXXX) untuk mengirim event ke Google Analytics.
-  // Dibiarkan kosong = event tetap masuk dataLayer & console, tapi tidak dikirim ke mana pun.
-  ga4Id: ""
-};
-
-// Harga paket untuk nominal QRIS. Samakan dengan bagian "Paket Harga" di index.html.
-const PRICES = { Basic: 5000, Standar: 15000, Premium: 20000 };
-
+const PRICES = { Basic: "Rp 5.000", Standar: "Rp 15.000", Premium: "Rp 20.000" };
 const rupiah = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-/* ---------- UTM & pelacakan klik ---------- */
-const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
-const UTM_STORE = "rutekita_utm";
-
-// Baca UTM dari URL. Jika ada, simpan (last-touch); jika tidak, pakai yang tersimpan di sesi ini.
-function loadUtm() {
-  const fromUrl = {};
-  try {
-    const q = new URLSearchParams(window.location.search);
-    UTM_KEYS.forEach((k) => { const v = (q.get(k) || "").trim().slice(0, 100); if (v) fromUrl[k] = v; });
-  } catch (e) { /* abaikan */ }
-  if (Object.keys(fromUrl).length) {
-    fromUrl.landing = window.location.pathname;
-    try { sessionStorage.setItem(UTM_STORE, JSON.stringify(fromUrl)); } catch (e) { /* storage bisa diblokir */ }
-    return fromUrl;
-  }
-  try { return JSON.parse(sessionStorage.getItem(UTM_STORE)) || {}; } catch (e) { return {}; }
-}
-const UTM = loadUtm();
-UTM_KEYS.forEach((k) => { const el = document.getElementById("f-" + k); if (el) el.value = UTM[k] || ""; });
-const landingEl = document.getElementById("f-landing");
-if (landingEl) landingEl.value = UTM.landing || "";
-
-// Event dikirim ke dataLayer (GTM) dan gtag (jika ga4Id diisi). Selalu aman dipanggil.
-window.dataLayer = window.dataLayer || [];
-function gtag() { window.dataLayer.push(arguments); }
-if (CONFIG.ga4Id) {
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CONFIG.ga4Id);
-  document.head.appendChild(s);
-  gtag("js", new Date());
-  gtag("config", CONFIG.ga4Id);
-}
-function track(name, params = {}) {
-  const payload = { ...params, ...Object.fromEntries(Object.entries(UTM).filter(([k]) => UTM_KEYS.includes(k))) };
-  try { if (CONFIG.ga4Id) gtag("event", name, payload); else window.dataLayer.push({ event: name, ...payload }); } catch (e) { /* abaikan */ }
-  console.debug("[track]", name, payload);
-}
-// Satu listener untuk semua elemen ber-atribut data-track (data-track-loc = lokasi tombol)
-document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-track]");
-  if (el) track(el.dataset.track, { lokasi: el.dataset.trackLoc || "" });
-});
-
 /* ---------- Link WhatsApp umum (footer & tombol melayang) ---------- */
 const generalMsg = encodeURIComponent("Halo, saya ingin bertanya tentang jasa pembuatan itinerary.");
+const waReady = /^\d{8,15}$/.test(CONFIG.waNumber);
 $$("[data-wa]").forEach((a) => {
-  a.href = `https://wa.me/${CONFIG.waNumber}?text=${generalMsg}`;
+  a.href = waReady ? `https://wa.me/${CONFIG.waNumber}?text=${generalMsg}` : "#";
 });
 $("#year").textContent = new Date().getFullYear();
 
@@ -163,9 +103,6 @@ const SPLITS = {
 // Porsi budget transportasi lokal menyesuaikan pilihan kendaraan
 const LOKAL_PCT = { motor: 6, mobil: 12, "mobil-sopir": 16, umum: 4, online: 9, pribadi: 3, sendiri: 0, saran: 8 };
 
-// Batas hari tiap paket mengikuti yang tertulis di bagian Paket Harga
-const paketFor = (days) => days <= 5 ? "Basic, Standar, atau Premium" : days <= 10 ? "Standar atau Premium" : "Premium";
-
 function levelFor(perPersonPerDay) {
   if (perPersonPerDay < 250000) return { text: "⚠️ Budget sangat ketat. Itinerary tetap bisa dibuat dengan pilihan paling hemat.", warn: true };
   if (perPersonPerDay < 500000) return { text: "🎒 Level Backpacker: hemat, transportasi umum, wisata murah.", warn: false };
@@ -216,16 +153,17 @@ function updateCalc() {
     ? `Rute: ${asal} → ${tujuan} · ${fTransport.value} · selama di sana: ${fLokal.options[fLokal.selectedIndex].text.toLowerCase()}`
     : "Isi kota asal dan tujuan untuk melihat rutenya.";
 
-  const hint = $("#paketHint");
-  if (hint) hint.textContent = dur
-    ? `Durasi ${dur.days} hari → paket yang sesuai: ${paketFor(dur.days)}.`
-    : "Isi tanggal untuk melihat paket yang sesuai durasi.";
-
   $("#f-durasi-hidden").value = dur ? `${dur.days} hari ${dur.nights} malam` : "";
   $("#f-bpoh-hidden").value = perDay ? Math.round(perDay) : "";
 }
 [fAkomodasi, fTransport, fLokal].forEach((el) => el.addEventListener("change", updateCalc));
 [fAsal, fTujuan].forEach((el) => el.addEventListener("input", updateCalc));
+updateCalc();
+
+/* ---------- Isi otomatis dari link (?tujuan=...&paket=...) ---------- */
+const qs = new URLSearchParams(location.search);
+if (qs.get("tujuan")) fTujuan.value = qs.get("tujuan");
+if (qs.get("paket") && [...fPaket.options].some((o) => o.value === qs.get("paket"))) fPaket.value = qs.get("paket");
 updateCalc();
 
 /* ---------- Klik destinasi -> isi form ---------- */
@@ -240,10 +178,9 @@ $$("[data-pick]").forEach((a) => a.addEventListener("click", () => { fPaket.valu
 
 /* ---------- Tab contoh itinerary ---------- */
 $$(".tab").forEach((tab) => tab.addEventListener("click", () => {
-  $$(".tab").forEach((t) => { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+  $$(".tab").forEach((t) => t.classList.remove("active"));
   $$(".tab-panel").forEach((p) => p.classList.remove("active"));
   tab.classList.add("active");
-  tab.setAttribute("aria-selected", "true");
   $("#" + tab.dataset.tab).classList.add("active");
 }));
 
@@ -268,14 +205,11 @@ function validate() {
   if (fBerangkat.value < todayISO) return showError("Tanggal berangkat tidak boleh sebelum hari ini.", fBerangkat), false;
   if (fPulang.value < fBerangkat.value) return showError("Tanggal pulang tidak boleh sebelum tanggal berangkat.", fPulang), false;
   if (!(Number(fBudget.value) >= 100000)) return showError("Budget minimal Rp 100.000.", fBudget), false;
-  const d = getDuration();
-  if (d && fPaket.value === "Basic" && d.days > 5) return showError(`Paket Basic untuk 1–5 hari, sedangkan perjalananmu ${d.days} hari. Pilih Standar atau Premium.`, fPaket), false;
-  if (d && fPaket.value === "Standar" && d.days > 10) return showError(`Paket Standar untuk 1–10 hari, sedangkan perjalananmu ${d.days} hari. Pilih Premium.`, fPaket), false;
   return true;
 }
 
 /* ---------- Pesan WhatsApp ---------- */
-function buildWaMessage(orderId = "", paid = false) {
+function buildWaMessage() {
   const dur = getDuration();
   const people = Math.max(1, parseInt(fOrang.value, 10) || 1);
   const total = Number(fBudget.value);
@@ -304,128 +238,33 @@ function buildWaMessage(orderId = "", paid = false) {
     `*Paket:* ${fPaket.options[fPaket.selectedIndex].text}`,
     `*Catatan:* ${catatan}`
   ];
-  if (orderId) lines.push("", `*Kode pesanan:* ${orderId}`, `*Pembayaran:* QRIS ${rupiah(PRICES[fPaket.value] || 0)} (${paid ? "bukti transfer sudah diunggah" : "bukti transfer menyusul"})`);
-  if (UTM.utm_source || UTM.utm_campaign) lines.push("", `_Sumber: ${[UTM.utm_source, UTM.utm_medium, UTM.utm_campaign].filter(Boolean).join(" / ")}_`);
   return lines.join("\n");
 }
 
-/* ---------- Kirim pesanan -> pembayaran QRIS -> unggah bukti ---------- */
-const submitBtn = $("#submitBtn");
-const modal = $("#modal");
-const proofForm = $("#proofForm"), proofFile = $("#proofFile"), proofBtn = $("#proofBtn");
-const proofErr = $("#proofError"), proofOk = $("#proofOk"), proofPrev = $("#proofPreview");
-const PROOF_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
-const PROOF_MAX = 5 * 1024 * 1024;
-let order = null;
-
-function newOrderId() {
-  const d = new Date(), p = (n) => String(n).padStart(2, "0");
-  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const r = crypto.getRandomValues(new Uint8Array(4));
-  return `RK-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${[...r].map((b) => abc[b % abc.length]).join("")}`;
-}
-const waLink = (paid) => `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(buildWaMessage(order.id, paid))}`;
-
-function clearPreview() {
-  if (proofPrev.dataset.url) { URL.revokeObjectURL(proofPrev.dataset.url); delete proofPrev.dataset.url; }
-  proofPrev.hidden = true;
-  proofPrev.removeAttribute("src");
-}
-function proofProblem(f) {
-  if (!f) return "Pilih file bukti transfer dulu.";
-  if (!PROOF_TYPES.includes(f.type)) return "Format file harus JPG, PNG, WEBP, atau PDF.";
-  if (f.size > PROOF_MAX) return "Ukuran file maksimal 5 MB.";
-  return "";
-}
-function showPayment() {
-  $("#payOrderId").textContent = order.id;
-  $("#payAmount").textContent = rupiah(order.amount);
-  $("#payPaket").textContent = `Paket ${fPaket.value}`;
-  proofForm.reset(); clearPreview();
-  proofErr.hidden = true; proofOk.hidden = true; proofBtn.hidden = false; proofBtn.disabled = false; proofFile.disabled = false;
-  $("#waContinue").href = waLink(false);
-  modal.hidden = false;
-  $(".pay-box").scrollTop = 0;
-  track("view_payment", { paket: fPaket.value });
-}
-
-form.addEventListener("submit", async (e) => {
+/* ---------- Simpan pesanan -> halaman pembayaran (simulasi) ---------- */
+form.addEventListener("submit", (e) => {
   e.preventDefault();
   if (!validate()) return;
-  track("submit_order", { paket: fPaket.value, tujuan: fTujuan.value.trim() });
-
-  order = { id: newOrderId(), amount: PRICES[fPaket.value] || 0 };
-  $("#f-kode").value = order.id;
-  const originalText = submitBtn.textContent;
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Menyimpan pesanan…";
-
-  // Simpan data pesanan ke Netlify Forms (hanya jalan jika di-host di Netlify; di host lain diabaikan)
-  try {
-    const data = new URLSearchParams(new FormData(form)).toString();
-    await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data });
-  } catch (err) {
-    console.warn("Netlify Forms tidak terjangkau (normal jika bukan di Netlify):", err);
-  }
-
-  showPayment();
-  submitBtn.disabled = false;
-  submitBtn.textContent = originalText;
+  const dur = getDuration();
+  const people = Math.max(1, parseInt(fOrang.value, 10) || 1);
+  const order = {
+    kode: "RK-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.random().toString(36).slice(2, 4).toUpperCase(),
+    nama: fNama.value.trim(),
+    asal: fAsal.value.trim(),
+    tujuan: fTujuan.value.trim(),
+    tanggal: fmtDate(fBerangkat.value) + " s/d " + fmtDate(fPulang.value),
+    durasi: dur.days + " hari " + dur.nights + " malam",
+    orang: String(people),
+    budget: rupiah(Number(fBudget.value)),
+    paket: fPaket.value,
+    harga: (PRICES[fPaket.value] || ""),
+    waMessage: buildWaMessage(),
+    status: "baru"
+  };
+  try { sessionStorage.setItem("rk_order", JSON.stringify(order)); } catch (err) {}
+  if (window.track) track("click_pesan", { paket: order.paket });
+  window.location.href = "checkout.html";
 });
-
-proofFile.addEventListener("change", () => {
-  proofErr.hidden = true;
-  clearPreview();
-  const f = proofFile.files[0];
-  if (!f) return;
-  const prob = proofProblem(f);
-  if (prob) { proofErr.textContent = prob; proofErr.hidden = false; return; }
-  if (f.type.startsWith("image/")) {
-    const url = URL.createObjectURL(f);
-    proofPrev.dataset.url = url; proofPrev.src = url; proofPrev.hidden = false;
-  }
-});
-
-proofForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const f = proofFile.files[0];
-  const prob = proofProblem(f);
-  if (prob) { proofErr.textContent = prob; proofErr.hidden = false; return; }
-
-  proofErr.hidden = true;
-  proofBtn.disabled = true;
-  const label = proofBtn.textContent;
-  proofBtn.textContent = "Mengunggah…";
-  const fd = new FormData();
-  fd.append("bukti", f);
-  fd.append("kode_pesanan", order.id);
-  fd.append("nama", fNama.value.trim());
-  fd.append("whatsapp", fWa.value.trim());
-  fd.append("paket", fPaket.value);
-  fd.append("nominal", String(order.amount));
-  try {
-    const res = await fetch("/api/bukti", { method: "POST", body: fd });
-    const out = await res.json().catch(() => ({}));
-    if (!res.ok || !out.ok) throw new Error(out.error || String(res.status));
-    proofOk.hidden = false;
-    proofBtn.hidden = true;
-    proofFile.disabled = true;
-    $("#waContinue").href = waLink(true);
-    track("upload_bukti", { paket: fPaket.value });
-  } catch (err) {
-    const manual = `Kirim bukti transfermu lewat WhatsApp dan sebutkan kode pesanan ${order.id}.`;
-    proofErr.textContent = err.message === "not_configured"
-      ? `Fitur unggah belum aktif. ${manual}`
-      : `Gagal mengunggah, coba lagi. Kalau tetap gagal: ${manual}`;
-    proofErr.hidden = false;
-    proofBtn.disabled = false;
-    proofBtn.textContent = label;
-    track("upload_gagal", { alasan: err.message });
-  }
-});
-
-$("#closeModal").addEventListener("click", () => { modal.hidden = true; });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.hidden = true; });
 
 /* Hapus tanda error saat pengguna mengetik ulang */
 $$("input, select, textarea", form).forEach((el) => el.addEventListener("input", () => el.classList.remove("invalid")));

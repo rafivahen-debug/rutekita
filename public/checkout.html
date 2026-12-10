@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran – RuteKita</title>
+  <meta name="description" content="Halaman pembayaran RuteKita: bayar lewat QRIS dan unggah bukti transfer.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e7c86">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pay-amount{font-size:1.6rem;font-weight:800;color:var(--teal-dark);margin:6px 0 10px}
+    .qris-img{display:block;width:100%;max-width:320px;height:auto;margin:6px auto 0;border:1px solid #dbe7e9;border-radius:14px;background:#fff}
+    #proofPreview{display:block;max-width:100%;max-height:260px;margin-top:12px;border-radius:12px;border:1px solid #dbe7e9}
+    #proofPreview[hidden],.co-card[hidden],.co-err[hidden]{display:none}
+  </style>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-icon">🧭</span> <span>Rute<strong>Kita</strong></span></a>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#destinasi">Destinasi</a>
+        <a href="index.html#cara-kerja">Cara Kerja</a>
+        <a href="pricing.html">Harga</a>
+        <a href="itinerary.html">Itinerary</a>
+        <a href="tips.html">Tips</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#pesan" class="btn btn-orange btn-sm">Pesan Sekarang</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Pembayaran</span>
+        <h1>Selesaikan pesananmu</h1>
+        <p>Bayar lewat QRIS, lalu unggah bukti transfernya.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div id="noOrder" class="co-card" hidden style="text-align:center">
+          <h3>Belum ada pesanan</h3>
+          <p class="muted">Isi form pemesanan dulu, lalu kamu akan diarahkan ke halaman ini.</p>
+          <p style="margin-top:14px"><a href="index.html#pesan" class="btn btn-orange">Isi Form Pemesanan</a></p>
+        </div>
+        <div id="checkoutRoot" hidden>
+          <ol class="stepper"><li>1. Bayar QRIS</li><li>2. Unggah bukti</li><li>3. Konfirmasi</li></ol>
+          <div class="co-grid">
+            <div class="co-card"><h3>Ringkasan pesanan</h3><dl id="summary"></dl></div>
+            <div>
+              <div class="co-card" id="stepPay">
+                <h3>Bayar dengan QRIS</h3>
+                <p class="muted">Scan QRIS di bawah dari m-banking atau e-wallet apa saja, lalu bayar sesuai harga paket.</p>
+                <p class="pay-amount" id="payAmount"></p>
+                <img class="qris-img" src="assets/qris.jpg" alt="Kode QRIS RuteKita" width="320">
+                <p class="muted" style="margin-top:8px;font-size:.88rem">Tidak bisa scan? <a href="assets/qris.jpg" download="qris-rutekita.jpg" style="color:var(--teal);font-weight:700">Unduh gambar QRIS</a>, lalu buka dari galeri di aplikasi pembayaranmu.</p>
+                <div class="co-actions">
+                  <button type="button" class="btn btn-orange" id="toProof">Saya sudah bayar</button>
+                </div>
+              </div>
+              <div class="co-card" id="stepProof" hidden>
+                <h3>Unggah bukti transfer</h3>
+                <p class="muted">Pilih tangkapan layar atau foto bukti pembayaran (JPG, PNG, WEBP, atau PDF, maksimal 5 MB).</p>
+                <input type="file" id="proofFile" accept="image/jpeg,image/png,image/webp,application/pdf" style="margin-top:12px;max-width:100%">
+                <img id="proofPreview" alt="Pratinjau bukti pembayaran" hidden>
+                <p class="co-err" id="proofErr" hidden></p>
+                <div class="co-actions">
+                  <button type="button" class="btn btn-orange" id="proofBtn">Unggah bukti</button>
+                  <button type="button" class="btn btn-ghost-dark" id="backPay">Kembali</button>
+                </div>
+                <p class="muted" style="margin-top:12px;font-size:.88rem">Unggah tidak berhasil? <a href="#" id="skipUpload" style="color:var(--teal);font-weight:700">Kirim bukti lewat WhatsApp saja</a>.</p>
+              </div>
+              <div class="co-card" id="stepDone" hidden>
+                <span class="status-badge">Menunggu konfirmasi admin</span>
+                <h3 id="doneTitle">Kirim bukti pembayaran</h3>
+                <p class="muted" id="doneText"></p>
+                <p class="muted" style="margin-top:8px">Kode pesananmu: <strong id="codeView"></strong></p>
+                <div class="co-actions"><a class="btn btn-orange" id="sendProof" href="#" target="_blank" rel="noopener">Kirim bukti ke WhatsApp</a></div>
+                <p class="co-err" id="waErr" hidden>Nomor WhatsApp admin belum diatur. Isi waNumber di config.js (format 62812...).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="cta">
+      <div class="container reveal">
+        <h2>Siap berangkat? Serahkan rencananya ke kami.</h2>
+        <a href="index.html#pesan" class="btn btn-orange">Mulai Pesan Itinerary</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo light"><span class="logo-icon">🧭</span> <span>Rute<strong>Kita</strong></span></div>
+        <p>Rute liburanmu, disusun dari kota asal sampai pulang lagi, sesuai budget dan gaya liburanmu.</p>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li>💬 <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+                  </ul>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="pricing.html">Harga</a></li>
+          <li><a href="itinerary.html">Itinerary</a></li>
+          <li><a href="tips.html">Tips</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="year"></span> RuteKita. Dibuat untuk tugas Bisnis Digital.</div>
+  </footer>
+  <a data-wa class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100-.7-.4-1.500-.7-2.400-1.800-.4-.5-.7-1-.9-1.400-.1-.2 0-.3.100-.5l.4-.4.200-.4c.1-.1 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.6.300-.2.200-.9.900-.9 2.100s.9 2.500 1 2.700c.1.200 1.800 2.800 4.400 3.800 1.600.7 2.300.7 2.700.6.400-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.1-1.200-.1-.1-.2-.2-.5-.3z"/></svg>
+  </a>
+  <script src="config.js"></script>
+  <script src="track.js"></script>
+  <script src="common.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

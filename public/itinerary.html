@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Itinerary – RuteKita</title>
+  <meta name="description" content="Isi itinerary RuteKita dan daftar destinasi yang bisa dipesan.">
+  <meta name="theme-color" content="#0e7c86">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-icon">🧭</span> <span>Rute<strong>Kita</strong></span></a>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#destinasi">Destinasi</a>
+        <a href="index.html#cara-kerja">Cara Kerja</a>
+        <a href="pricing.html">Harga</a>
+        <a href="itinerary.html" aria-current="page">Itinerary</a>
+        <a href="tips.html">Tips</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#pesan" class="btn btn-orange btn-sm">Pesan Sekarang</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Itinerary</span>
+        <h1>Apa yang kamu terima</h1>
+        <p>Itinerary disusun per pesanan dari kota asalmu, sesuai budget, durasi, dan gaya liburan, lalu dikirim sebagai PDF.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Isi Itinerary</span><h2>Dari ringkas sampai lengkap</h2><p>Kelengkapan mengikuti paket yang dipilih. Lihat <a href="pricing.html" style="color:var(--teal);font-weight:700">detail harga</a>.</p></div>
+        <div class="cards-3"><div class="info-card reveal"><span class="tag">Mulai paket Basic</span><h3>Jadwal harian</h3><p>Urutan kegiatan per hari, dari berangkat sampai pulang.</p></div><div class="info-card reveal"><span class="tag">Mulai paket Basic</span><h3>Estimasi biaya</h3><p>Rincian perkiraan biaya yang disesuaikan dengan budget total.</p></div><div class="info-card reveal"><span class="tag">Mulai paket Standar</span><h3>Peta lokasi &amp; jadwal per jam</h3><p>Titik kunjungan dan urutannya, supaya rute tidak bolak-balik.</p></div><div class="info-card reveal"><span class="tag">Mulai paket Standar</span><h3>Rekomendasi tempat makan</h3><p>Pilihan tempat makan yang sesuai budget per orang.</p></div><div class="info-card reveal"><span class="tag">Mulai paket Premium</span><h3>Rencana cadangan</h3><p>Alternatif jika hujan atau tempat tutup.</p></div><div class="info-card reveal"><span class="tag">Mulai paket Premium</span><h3>Tips lokal &amp; checklist</h3><p>Catatan khusus destinasi dan daftar barang bawaan.</p></div></div>
+        <p class="muted" style="text-align:center;margin-top:24px">Ingin melihat bentuknya? <a href="index.html#contoh" style="color:var(--teal);font-weight:700">Lihat contoh itinerary Semarang → Yogyakarta</a>.</p>
+      </div>
+    </section>
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Destinasi</span><h2>Pilih tujuan, kami susun rutenya</h2><p>Klik tombol untuk langsung mengisi form pemesanan dengan tujuan yang dipilih.</p></div>
+        <div class="cards-3"><div class="info-card dest-info reveal"><h3>Bali</h3><p>Pantai, budaya, kuliner</p><a href="index.html?tujuan=Bali#pesan" class="btn btn-ghost-dark btn-sm">Pesan itinerary Bali</a></div><div class="info-card dest-info reveal"><h3>Yogyakarta</h3><p>Budaya, sejarah, kuliner</p><a href="index.html?tujuan=Yogyakarta#pesan" class="btn btn-ghost-dark btn-sm">Pesan itinerary Yogyakarta</a></div><div class="info-card dest-info reveal"><h3>Labuan Bajo</h3><p>Pulau, snorkeling, komodo</p><a href="index.html?tujuan=Labuan%20Bajo#pesan" class="btn btn-ghost-dark btn-sm">Pesan itinerary Labuan Bajo</a></div><div class="info-card dest-info reveal"><h3>Lombok</h3><p>Gili, Rinjani, pantai</p><a href="index.html?tujuan=Lombok#pesan" class="btn btn-ghost-dark btn-sm">Pesan itinerary Lombok</a></div><div class="info-card dest-info reveal"><h3>Bandung</h3><p>Alam, cafe, belanja</p><a href="index.html?tujuan=Bandung#pesan" class="btn btn-ghost-dark btn-sm">Pesan itinerary Bandung</a></div><div class="info-card dest-info reveal"><h3>Malang &amp; Bromo</h3><p>Gunung, sunrise, apel</p><a href="index.html?tujuan=Malang%20%26%20Bromo#pesan" class="btn btn-ghost-dark btn-sm">Pesan itinerary Malang &amp; Bromo</a></div><div class="info-card dest-info reveal"><h3>Raja Ampat</h3><p>Diving, laut biru</p><a href="index.html?tujuan=Raja%20Ampat#pesan" class="btn btn-ghost-dark btn-sm">Pesan itinerary Raja Ampat</a></div></div>
+      </div>
+    </section>
+    <section class="cta">
+      <div class="container reveal">
+        <h2>Siap berangkat? Serahkan rencananya ke kami.</h2>
+        <a href="index.html#pesan" class="btn btn-orange">Mulai Pesan Itinerary</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo light"><span class="logo-icon">🧭</span> <span>Rute<strong>Kita</strong></span></div>
+        <p>Rute liburanmu, disusun dari kota asal sampai pulang lagi, sesuai budget dan gaya liburanmu.</p>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li>💬 <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+                  </ul>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="pricing.html">Harga</a></li>
+          <li><a href="itinerary.html">Itinerary</a></li>
+          <li><a href="tips.html">Tips</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="year"></span> RuteKita. Dibuat untuk tugas Bisnis Digital.</div>
+  </footer>
+  <a data-wa class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100-.7-.4-1.500-.7-2.400-1.800-.4-.5-.7-1-.9-1.400-.1-.2 0-.3.100-.5l.4-.4.200-.4c.1-.1 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.6.300-.2.200-.9.900-.9 2.100s.9 2.500 1 2.700c.1.200 1.800 2.800 4.400 3.800 1.600.7 2.300.7 2.700.6.400-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.1-1.200-.1-.1-.2-.2-.5-.3z"/></svg>
+  </a>
+  <script src="config.js"></script>
+  <script src="track.js"></script>
+  <script src="common.js"></script>
+</body>
+</html>
